@@ -1,15 +1,9 @@
 import * as vscode from 'vscode';
-import { ReelsViewProvider } from './providers/ReelsViewProvider';
+import { createShortsViewProvider } from './providers/ShortsViewProvider';
 
-export function activate(context: vscode.ExtensionContext): void {
-    const provider = new ReelsViewProvider(context);
+export async function activate(context: vscode.ExtensionContext): Promise<void> {
+    const provider = await createShortsViewProvider(context);
     context.subscriptions.push(
-        vscode.window.registerWebviewViewProvider('reelsSidebar.player', provider),
-        vscode.commands.registerCommand('reelsSidebar.openFeed', () => provider.openFeed()),
-        vscode.commands.registerCommand('reelsSidebar.add', async () => {
-            if (await provider.addReel()) {
-                await vscode.commands.executeCommand('reelsSidebar.player.focus');
-            }
-        }),
+        vscode.window.registerWebviewViewProvider('shortsSidebar.player', provider),
     );
 }

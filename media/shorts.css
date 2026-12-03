@@ -44,15 +44,6 @@ button:hover:enabled {
     background: var(--vscode-button-secondaryHoverBackground);
 }
 
-#feed {
-    background: var(--vscode-button-background);
-    color: var(--vscode-button-foreground);
-}
-
-#feed:hover {
-    background: var(--vscode-button-hoverBackground);
-}
-
 button:disabled {
     opacity: .55;
     cursor: default;
@@ -65,13 +56,22 @@ button:disabled {
 
 main {
     display: grid;
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
     overflow: hidden;
-    padding-inline: 0 16px;
+    padding-inline: 0 18px;
+}
+
+#player-status {
+    margin: 6px 0 0;
+    color: var(--vscode-descriptionForeground);
+}
+
+#player-status:empty {
+    display: none;
 }
 
 #player {
-    width: min(100%, 540px);
+    width: min(100%, 56.25vh);
     height: 100%;
     justify-self: center;
 }
@@ -85,18 +85,15 @@ iframe {
     background: var(--vscode-editor-background);
 }
 
-#empty {
-    place-self: center;
-}
-
-#navigation, #position {
+#navigation, #status {
     color: var(--vscode-descriptionForeground);
 }
 
-#navigation {
+#navigation, #status {
     margin: 6px 0 0;
 }
 
-[hidden] {
-    display: none !important;
+#status:empty {
+    display: none;
 }
+

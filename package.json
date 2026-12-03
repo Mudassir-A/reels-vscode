@@ -1,27 +1,33 @@
 {
-  "name": "reels-sidebar",
-  "displayName": "Reels Sidebar",
-  "description": "Open the Instagram Reels feed in VS Code's integrated browser or watch saved public Reels in the sidebar.",
+  "name": "shorts-sidebar",
+  "displayName": "Shorts Sidebar",
+  "description": "Scroll through YouTube Shorts and discover short videos in the VS Code sidebar.",
   "version": "0.1.0",
-  "publisher": "local-reels",
+  "publisher": "local-shorts",
   "engines": { "vscode": "^1.96.0" },
   "categories": ["Other"],
   "extensionKind": ["ui"],
   "main": "./out/extension.js",
-  "activationEvents": ["onView:reelsSidebar.player", "onCommand:reelsSidebar.add", "onCommand:reelsSidebar.openFeed"],
   "contributes": {
-    "commands": [
-      { "command": "reelsSidebar.add", "title": "Reels: Add Public Reel" },
-      { "command": "reelsSidebar.openFeed", "title": "Reels: Open Instagram Feed" }
-    ],
+    "configuration": {
+      "title": "Shorts Sidebar",
+      "properties": {
+        "shortsSidebar.playerPageUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "HTTPS address of the hosted Shorts player.html. Leave empty to use the local player page."
+        }
+      }
+    },
     "viewsContainers": {
       "activitybar": [
-        { "id": "reelsSidebar", "title": "Instagram Reels", "icon": "media/reels.svg" }
+        { "id": "shortsSidebar", "title": "YouTube Shorts", "icon": "media/shorts.svg" }
       ]
     },
     "views": {
-      "reelsSidebar": [
-        { "id": "reelsSidebar.player", "name": "Reels", "type": "webview" }
+      "shortsSidebar": [
+        { "id": "shortsSidebar.player", "name": "Shorts", "type": "webview" }
       ]
     }
   },
@@ -29,7 +35,7 @@
     "compile": "tsc -p .",
     "watch": "tsc -w -p .",
     "vscode:prepublish": "npm run compile",
-    "package": "vsce package --out reels-sidebar-0.1.0.vsix"
+    "package": "vsce package --out shorts-sidebar-0.1.0.vsix"
   },
   "devDependencies": {
     "@types/vscode": "~1.96.0",

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{cspSource}}; script-src {{cspSource}}; frame-src {{playerOrigin}};">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{styleUri}}">
+    <script defer src="{{scriptUri}}"></script>
+    <title>YouTube Shorts</title>
+</head>
+<body>
+    <header>
+        <button id="configure" type="button">Set API Key</button>
+    </header>
+    <main id="stage" aria-label="Shorts viewer" aria-describedby="navigation" tabindex="0">
+        <div id="player" data-base="{{playerBase}}"></div>
+        <p id="player-status" role="status">Starting the Shorts sidebar…</p>
+    </main>
+    <footer>
+        <div class="actions">
+            <button id="previous" type="button" disabled>↑ Previous</button>
+            <button id="next" type="button" disabled>↓ Next</button>
+            <button id="retry" type="button" hidden>Retry Player</button>
+            <button id="open-short" type="button" disabled>Open on YouTube</button>
+        </div>
+        <p id="navigation">Scroll beside the player or press ↑ / ↓ outside it.</p>
+        <p id="status" role="status"></p>
+    </footer>
+</body>
+</html>

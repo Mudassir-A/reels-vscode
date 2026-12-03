@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022",
+    "allowJs": true,
     "module": "Node16",
     "lib": ["ES2022", "DOM"],
     "rootDir": "src",
@@ -9,5 +10,5 @@
     "sourceMap": true,
     "noEmitOnError": true
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "src/**/*.js"]
 }

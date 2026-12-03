@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://www.youtube.com; script-src 'nonce-shorts-player' https://www.youtube.com; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <title>YouTube Shorts player</title>
+    <style>
+        html, body, iframe { width: 100%; height: 100%; border: 0; margin: 0; }
+        html { background: #0f0f0f; }
+        iframe { display: block; }
+    </style>
+</head>
+<body>
+    <script nonce="shorts-player">
+        function report(type, code) {
+            window.parent.postMessage({ type, code }, '*');
+        }
+
+        report('shorts-player-page');
+        const id = location.hash.slice(1);
+        if (/^[A-Za-z0-9_-]{11}$/.test(id)) {
+            const iframe = document.createElement('iframe');
+            iframe.id = 'youtube';
+            iframe.title = 'YouTube video player';
+            iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            const parameters = new URLSearchParams({
+                autoplay: '1',
+                playsinline: '1',
+                loop: '1',
+                playlist: id,
+                enablejsapi: '1',
+                origin: location.origin,
+            });
+            iframe.src = `https://www.youtube.com/embed/${id}?${parameters}`;
+            document.body.append(iframe);
+
+            window.onYouTubeIframeAPIReady = () => {
+                new YT.Player('youtube', { events: {
+                    onReady: () => report('shorts-player-ready'),
+                    onError: event => report('shorts-player-error', event.data),
+                } });
+            };
+            const api = document.createElement('script');
+            api.src = 'https://www.youtube.com/iframe_api';
+            document.body.append(api);
+        } else {
+            report('shorts-player-error', 2);
+        }
+    </script>
+</body>
+</html>
