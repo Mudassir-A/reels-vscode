@@ -1,0 +1,39 @@
+{
+  "name": "reels-sidebar",
+  "displayName": "Reels Sidebar",
+  "description": "Open the Instagram Reels feed in VS Code's integrated browser or watch saved public Reels in the sidebar.",
+  "version": "0.1.0",
+  "publisher": "local-reels",
+  "engines": { "vscode": "^1.96.0" },
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "main": "./out/extension.js",
+  "activationEvents": ["onView:reelsSidebar.player", "onCommand:reelsSidebar.add", "onCommand:reelsSidebar.openFeed"],
+  "contributes": {
+    "commands": [
+      { "command": "reelsSidebar.add", "title": "Reels: Add Public Reel" },
+      { "command": "reelsSidebar.openFeed", "title": "Reels: Open Instagram Feed" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "reelsSidebar", "title": "Instagram Reels", "icon": "media/reels.svg" }
+      ]
+    },
+    "views": {
+      "reelsSidebar": [
+        { "id": "reelsSidebar.player", "name": "Reels", "type": "webview" }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --out reels-sidebar-0.1.0.vsix"
+  },
+  "devDependencies": {
+    "@types/vscode": "~1.96.0",
+    "@vscode/vsce": "^3.6.0",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,102 @@
+:root {
+    color-scheme: light dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    height: 100vh;
+    min-height: 0;
+    margin: 0;
+    padding: 10px;
+    background: var(--vscode-sideBar-background);
+    color: var(--vscode-sideBar-foreground);
+    font: var(--vscode-font-weight) var(--vscode-font-size) var(--vscode-font-family);
+}
+
+header, .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+header {
+    justify-content: space-between;
+}
+
+button {
+    border: 1px solid var(--vscode-contrastBorder, transparent);
+    border-radius: 3px;
+    padding: 4px 8px;
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover:enabled {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+
+#feed {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+}
+
+#feed:hover {
+    background: var(--vscode-button-hoverBackground);
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 2px solid var(--vscode-focusBorder);
+    outline-offset: 2px;
+}
+
+main {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+    padding-inline: 0 16px;
+}
+
+#player {
+    width: min(100%, 540px);
+    height: 100%;
+    justify-self: center;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 6px;
+    background: var(--vscode-editor-background);
+}
+
+#empty {
+    place-self: center;
+}
+
+#navigation, #position {
+    color: var(--vscode-descriptionForeground);
+}
+
+#navigation {
+    margin: 6px 0 0;
+}
+
+[hidden] {
+    display: none !important;
+}

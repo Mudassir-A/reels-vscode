@@ -1,0 +1,8 @@
+.gitignore
+.vscode/**
+AGENTS.md
+src/**
+tsconfig.json
+package-lock.json
+out/**/*.map
+*.vsix
